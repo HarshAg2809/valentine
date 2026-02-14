@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💖</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #ffe6f0, #ffd1dc 40%, #ffb3c7 70%, #ff9bb5 100%);
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 24px;
+      padding: 28px 28px 32px;
+      width: min(94vw, 520px);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    h1 { margin: 0 0 10px; font-size: 2rem; }
+    p  { margin: 0 0 18px; color: #555; }
+
+    .scene {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+
+    .bubble {
+      flex: 1;
+      background: #fff;
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .caption { font-size: 0.9rem; color: #777; margin-top: 6px; }
+
+    .buttons {
+      position: relative;
+      height: 110px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+      position: absolute;
+      user-select: none;
+    }
+
+    #yesBtn { background: #ff5c8a; color: #fff; left: 20%; top: 40px; }
+    #noBtn  { background: #e9e9e9; color: #444; left: 55%; top: 40px; }
+
+    #yesBtn:hover { transform: scale(1.05); }
+
+    .result {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      min-height: 1.6em;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 6s linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 0.9; }
+      to   { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+    }
+
+    /* Simple responsive tweaks */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+      .scene { flex-direction: column; }
+      #yesBtn { left: 10%; }
+      #noBtn  { left: 55%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+    <p>From your penguin to your laddoo — forever & always 🐧🍬</p>
+
+    <div class="scene">
+      <!-- Penguin (you) - simple SVG illustration -->
+      <div class="bubble">
+        <svg viewBox="0 0 200 200" width="100%" height="150" aria-label="Penguin">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c2c2c" />
+              <stop offset="100%" stop-color="#000" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="110" rx="55" ry="70" fill="url(#g1)" />
+          <ellipse cx="100" cy="125" rx="38" ry="48" fill="#fff" />
+          <circle cx="80" cy="85" r="6" fill="#fff" />
+          <circle cx="120" cy="85" r="6" fill="#fff" />
+          <circle cx="82" cy="87" r="3" fill="#000" />
+          <circle cx="122" cy="87" r="3" fill="#000" />
+          <polygon points="100,95 92,105 108,105" fill="#ffb703" />
+          <ellipse cx="60" cy="120" rx="18" ry="30" fill="#1a1a1a" />
+          <ellipse cx="140" cy="120" rx="18" ry="30" fill="#1a1a1a" />
+          <ellipse cx="85" cy="155" rx="12" ry="8" fill="#ffb703" />
+          <ellipse cx="115" cy="155" rx="12" ry="8" fill="#ffb703" />
+        </svg>
+        <div class="caption">Me — your cute penguin 🐧</div>
+      </div>
+
+      <!-- Laddoo (girlfriend) - simple SVG illustration -->
+      <div class="bubble">
+        <svg viewBox="0 0 200 200" width="100%" height="150" aria-label="Laddoo">
+          <defs>
+            <radialGradient id="g2" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ffd166" />
+              <stop offset="100%" stop-color="#f4a261" />
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="60" fill="url(#g2)" />
+          <circle cx="85" cy="90" r="5" fill="#8d5524" />
+          <circle cx="115" cy="90" r="5" fill="#8d5524" />
+          <path d="M80 115 Q100 130 120 115" stroke="#8d5524" stroke-width="4" fill="none" />
+          <circle cx="70" cy="80" r="4" fill="#fff3c4" />
+          <circle cx="130" cy="120" r="4" fill="#fff3c4" />
+          <circle cx="110" cy="70" r="3" fill="#fff3c4" />
+        </svg>
+        <div class="caption">You — my sweet laddoo 🍬</div>
+      </div>
+    </div>
+
+    <div class="buttons" id="arena">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const arena = document.getElementById('arena');
+    const result = document.getElementById('result');
+    const hearts = document.getElementById('hearts');
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function moveNoButton() {
+      const rect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = rect.width - btnRect.width;
+      const maxY = rect.height - btnRect.height;
+
+      const x = rand(0, Math.max(0, maxX));
+      const y = rand(0, Math.max(0, maxY));
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top  = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+
+    noBtn.addEventListener('click', () => {
+      result.textContent = 'Oops 😜 Not possible — you are my Valentine for the next 70 years. I love you ❤️';
+      burstHearts();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      result.textContent = 'Congratulations 🎉 You got lucky! You are officially my Valentine 💖';
+      burstHearts(40);
+    });
+
+    function burstHearts(count = 25) {
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'heart';
+        span.textContent = ['❤️','💖','💘','💕','💗'][Math.floor(Math.random()*5)];
+        span.style.left = rand(0, 100) + 'vw';
+        span.style.animationDuration = rand(4, 7) + 's';
+        span.style.fontSize = rand(14, 28) + 'px';
+        hearts.appendChild(span);
+        setTimeout(() => span.remove(), 7000);
+      }
+    }
+  </script>
+</body>
+</html>
